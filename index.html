@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sistema de gestión de ventas</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link href="css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+	<div class="container mt-4">
+		<header class="text-center mb-4">
+			<h2>🛒 Sistema de gestión de ventas</h2>
+		</header>
+
+		<section class="dashboard mb-4">
+			<div class="box">
+				<h5>👤 Empleados</h5>
+				<h3 id="totalEmpleados">0</h3>
+			</div>
+			<div class="box">
+				<h5>👥 Clientes</h5>
+				<h3 id="totalClientes">0</h3>
+			</div>
+			<div class="box">
+				<h5>📦 Productos</h5>
+				<h3 id="totalProductos">0</h3>
+			</div>
+			<div class="box">
+				<h5>🛒 Ventas</h5>
+				<h3 id="totalVentas">0</h3>
+			</div>
+		</section>
+
+		<section class="card p-3 mb-4 form-section">
+			<h4 class="section-title">Productos</h4>
+			<form id="productForm" class="row g-2 align-items-end">
+				<div class="col">
+					<label class="form-label visually-hidden" for="productoNombre">Producto</label>
+					<input id="productoNombre" class="form-control" placeholder="Producto" required>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="productoPrecio">Precio</label>
+					<input id="productoPrecio" type="number" class="form-control" placeholder="Precio" min="0" step="0.01" required>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="productoStock">Stock</label>
+					<input id="productoStock" type="number" class="form-control" placeholder="Stock" min="0" required>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="productoCategoria">Categoría</label>
+					<input id="productoCategoria" class="form-control" placeholder="Categoría" required>
+				</div>
+				<div class="col-auto">
+					<button type="submit" class="btn btn-primary w-100" id="productSubmitBtn">Guardar</button>
+				</div>
+			</form>
+		</section>
+
+		<section class="card p-3 mb-4">
+			<h5 class="section-title">Listado de productos</h5>
+			<div class="table-responsive">
+				<table class="table align-middle">
+					<thead class="table-light">
+						<tr>
+							<th>ID</th>
+							<th>Producto</th>
+							<th>Precio</th>
+							<th>Stock</th>
+							<th>Categoría</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="tablaProductos"></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="card p-3 mb-4 form-section">
+			<h4 class="section-title">Clientes</h4>
+			<form id="clientForm" class="row g-2 align-items-end">
+				<div class="col">
+					<label class="form-label visually-hidden" for="clienteNombre">Nombre</label>
+					<input id="clienteNombre" class="form-control" placeholder="Nombre" required>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="clienteTelefono">Teléfono</label>
+					<input id="clienteTelefono" class="form-control" placeholder="Teléfono" required>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="clienteCorreo">Correo</label>
+					<input id="clienteCorreo" class="form-control" placeholder="Correo" type="email" required>
+				</div>
+				<div class="col-auto">
+					<button type="submit" class="btn btn-success w-100">Guardar cliente</button>
+				</div>
+			</form>
+			<div class="table-responsive mt-3">
+				<table class="table align-middle">
+					<thead class="table-light">
+						<tr>
+							<th>#</th>
+							<th>Nombre</th>
+							<th>Teléfono</th>
+							<th>Correo</th>
+						</tr>
+					</thead>
+					<tbody id="tablaClientes"></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="card p-3 mb-4 form-section">
+			<h4 class="section-title">Empleados</h4>
+			<form id="employeeForm" class="row g-2 align-items-end">
+				<div class="col">
+					<label class="form-label visually-hidden" for="empleadoNombre">Nombre</label>
+					<input id="empleadoNombre" class="form-control" placeholder="Nombre" required>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="empleadoPuesto">Puesto</label>
+					<input id="empleadoPuesto" class="form-control" placeholder="Puesto" required>
+				</div>
+				<div class="col-auto">
+					<button type="submit" class="btn btn-success w-100">Guardar empleado</button>
+				</div>
+			</form>
+			<div class="table-responsive mt-3">
+				<table class="table align-middle">
+					<thead class="table-light">
+						<tr>
+							<th>#</th>
+							<th>Nombre</th>
+							<th>Puesto</th>
+						</tr>
+					</thead>
+					<tbody id="tablaEmpleados"></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="card p-3 mb-4 form-section">
+			<h4 class="section-title">Proveedores</h4>
+			<form id="supplierForm" class="row g-2 align-items-end">
+				<div class="col">
+					<label class="form-label visually-hidden" for="proveedorNombre">Nombre</label>
+					<input id="proveedorNombre" class="form-control" placeholder="Nombre del proveedor" required>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="proveedorEmpresa">Empresa</label>
+					<input id="proveedorEmpresa" class="form-control" placeholder="Empresa" required>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="proveedorTelefono">Teléfono</label>
+					<input id="proveedorTelefono" class="form-control" placeholder="Teléfono" required>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="proveedorCorreo">Correo</label>
+					<input id="proveedorCorreo" type="email" class="form-control" placeholder="Correo" required>
+				</div>
+				<div class="col-auto">
+					<button type="submit" class="btn btn-warning w-100">Guardar proveedor</button>
+				</div>
+			</form>
+			<div class="table-responsive mt-3">
+				<table class="table align-middle">
+					<thead class="table-light">
+						<tr>
+							<th>#</th>
+							<th>Nombre</th>
+							<th>Empresa</th>
+							<th>Teléfono</th>
+							<th>Correo</th>
+						</tr>
+					</thead>
+					<tbody id="tablaProveedores"></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="card p-3 mb-4 form-section">
+			<h4 class="section-title">Compras a proveedores</h4>
+			<form id="purchaseForm" class="row g-2 align-items-end">
+				<div class="col">
+					<label class="form-label visually-hidden" for="compraProducto">Producto</label>
+					<select id="compraProducto" class="form-select" required>
+						<option value="" selected>Selecciona un producto</option>
+					</select>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="compraProveedor">Proveedor</label>
+					<select id="compraProveedor" class="form-select" required>
+						<option value="" selected>Selecciona un proveedor</option>
+					</select>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="compraEmpleado">Empleado</label>
+					<select id="compraEmpleado" class="form-select">
+						<option value="" selected>Empleado (opcional)</option>
+					</select>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="compraCantidad">Cantidad</label>
+					<input id="compraCantidad" type="number" class="form-control" placeholder="Cantidad" min="1" required>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="compraCosto">Costo unitario</label>
+					<input id="compraCosto" type="number" step="0.01" min="0" class="form-control" placeholder="Costo unitario" required>
+				</div>
+				<div class="col-auto">
+					<button type="submit" class="btn btn-outline-primary w-100">Registrar compra</button>
+				</div>
+			</form>
+			<div class="table-responsive mt-3">
+				<table class="table align-middle">
+					<thead class="table-light">
+						<tr>
+							<th>#</th>
+							<th>Producto</th>
+							<th>Proveedor</th>
+							<th>Cantidad</th>
+							<th>Costo unitario</th>
+							<th>Total</th>
+							<th>Recibo</th>
+						</tr>
+					</thead>
+					<tbody id="tablaCompras"></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="card p-3 mb-4 form-section">
+			<h4 class="section-title">Registrar venta</h4>
+			<form id="saleForm" class="row g-2 align-items-end">
+				<div class="col">
+					<label class="form-label visually-hidden" for="ventaProducto">Producto</label>
+					<select id="ventaProducto" class="form-select" required>
+						<option value="" selected disabled>Selecciona un producto</option>
+					</select>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="ventaCliente">Cliente</label>
+					<select id="ventaCliente" class="form-select" required>
+						<option value="" selected disabled>Selecciona un cliente</option>
+					</select>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="ventaEmpleado">Empleado</label>
+					<select id="ventaEmpleado" class="form-select" required>
+						<option value="" selected disabled>Selecciona un empleado</option>
+					</select>
+				</div>
+				<div class="col">
+					<label class="form-label visually-hidden" for="ventaCantidad">Cantidad</label>
+					<input id="ventaCantidad" type="number" class="form-control" placeholder="Cantidad" min="1" required>
+				</div>
+				<div class="col-auto">
+					<button type="submit" class="btn btn-primary w-100">Vender</button>
+				</div>
+			</form>
+		</section>
+
+		<section class="card p-3 detalle-venta">
+			<h4 class="section-title">Detalle de Venta</h4>
+			<p>Cliente: <span id="detalleCliente"></span></p>
+			<p>Empleado: <span id="detalleEmpleado"></span></p>
+			<div class="table-responsive">
+				<table class="table">
+					<thead class="table-light">
+						<tr>
+							<th>Producto</th>
+							<th>Cantidad</th>
+							<th>Subtotal</th>
+						</tr>
+					</thead>
+					<tbody id="detalleTabla"></tbody>
+				</table>
+			</div>
+			<h4>Total: $<span id="totalVenta">0</span></h4>
+			<button type="button" class="btn btn-danger" id="generatePdfBtn">Generar PDF</button>
+		</section>
+
+		<section class="card p-3 mt-4">
+			<h4 class="section-title">Historial de ventas</h4>
+			<div class="table-responsive">
+				<table class="table align-middle">
+					<thead class="table-light">
+						<tr>
+							<th>#</th>
+							<th>Producto</th>
+							<th>Cliente</th>
+							<th>Empleado</th>
+							<th>Cantidad</th>
+							<th>Total</th>
+							<th>Recibo</th>
+						</tr>
+					</thead>
+					<tbody id="tablaVentas"></tbody>
+				</table>
+			</div>
+		</section>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+	<script type="module" src="js/app.js"></script>
+</body>
+</html>
